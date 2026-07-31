@@ -1,0 +1,33 @@
+
+@mixin flex($gap:1rem,$direction:row){
+    display: flex;
+    flex-direction: $direction; //row or column
+    gap: $gap;
+}
+@mixin line($line){
+    &:nth-child(#{$line}){
+        @content;
+    }
+}
+// }
+// @mixin lineOdd(){
+//     &:nth-child(odd){
+//         @content;
+//     }
+// }
+
+
+@mixin tagColor($color){
+    color: $color;
+    border: solid 1px $color;
+        &:hover{
+            color: #FFF;
+            text-decoration: none;
+            background-color: $color;
+        }
+}
+
+
+
+
+

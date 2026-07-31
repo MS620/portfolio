@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import tabimoimg from "../../../public/img/TABIMO.png";
+
+---
+<style lang="scss">
+
+
+</style>
+
+<Layout pageTitle="TABIMO">
+    <main .explanation>
+        <h1>TABIMO</h1>
+        <p>旅行スケジュールも１日のお出かけもこのアプリひとつで菅家てできるアプリ</p>
+        <picture>
+            <Image src={tabimoimg} alt="トップイメージ画像" class={"mainImage"}/>
+        </picture>
+        <p>リンク</p>
+        <a href="https://click.ecc.ac.jp/ecc/msidouji/TABIMO/" target="_blank">"https://click.ecc.ac.jp/ecc/msidouji/TABIMO/"</a>
+    
+    </main>
+
+    <style lang="scss">
+    .mainImage{
+        width: 50%;
+        height: 50%;
+    }
+
+
+</style>
+
+</Layout>

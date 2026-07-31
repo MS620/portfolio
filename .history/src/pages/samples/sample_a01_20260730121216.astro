@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import mikeruuimg from "../../../public/img/mikerun.png";
+---
+<Layout pageTitle="Sample_a01 - データの受け渡し">
+    
+    <main .explanation>
+        <h1>みッけるん</h1>
+        <p>商品があるかないかを店に行かなくてもわかるお買い物アプリ</p>
+        <picture>
+            <Image src={mikeruuimg} alt="トップイメージ画像" class={"mainImage"}/>
+        </picture>
+        <p>リンク</p>
+        <!-- <a href="https://click.ecc.ac.jp/ecc/msidouji/owl" target="_blank">"https://click.ecc.ac.jp/ecc/msidouji/owl/"</a>
+        -->
+
+    </main>
+
+</Layout>
+
+
+<style lang="scss">
+    .mainImage{
+        width: 50%;
+        height: 50%;
+    }
+
+</style>

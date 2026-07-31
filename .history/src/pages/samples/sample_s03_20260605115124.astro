@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+<style lang="scss">
+.sampleContent {
+    .box {
+        padding: 16px;
+        margin-top: 12px;
+        border-radius: 6px;
+        color: #fff;
+    }
+
+    /* =========================
+        case01
+        基本のextend
+    ========================= */
+    .case-wrap{
+        display: flex;
+        gap: 2rem;
+    }
+    .case01 {
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid #bebebe;
+            border-radius: 4px;
+            background-color: #efefef;
+        }
+
+        .btn-primary {
+            @extend .btn;
+            background-color: #0015ff;
+            border: solid #000000;
+            color: #FFF;
+        }
+        .btn-primary-l{
+            @extend .btn-primary;
+            width: 200px;
+        }
+
+    }
+
+    /* =========================
+        case02
+        プレースホルダー
+    ========================= */
+    .case02 {
+				// プレースホルダーセレクター btn-base の作成
+        %btn-base{
+            padding: 8px 16px;
+            border: 1px solid #bebebe;
+            border-radius: 4px;
+            background-color: #efefef;
+            &:hover{
+                background-color: tomato;
+            }
+        }
+        .btn {
+            @extend %btn-base
+        }
+
+        .btn-primary {
+            @extend %btn-base;
+            background-color: #16a2f4;
+            border: solid 1px #0e5781;
+            color: #fff;
+            &:hover{
+                background-color: #8ad0f8;
+            }
+        }
+    }
+}
+</style>
+
+<Layout pageTitle="sample_s03 - Sassの再利用1 @extend">
+    <main>
+        <section class="sampleHeader">
+                <h2>sample_s03 - @extend</h2>
+                <p>Sassの@extendを使ってスタイルの上書きを行う</p>
+        </section>
+
+        <div class="sampleContent">
+
+        <!-- case01 -->
+        <section class="content case01">
+            <h3>case01 extend 基本</h3>
+            <div class="case-wrap">
+                <button class="btn">button</button>
+                <button class="btn-primary">primary</button>
+                <button class="btn-primary-l">primary-l</button>
+            </div>
+        </section>
+
+        <!-- case02 -->
+        <section class="content case02">
+            <h3>case02 プレースホルダー</h3>
+            <div class="case-wrap">
+                <button class="btn">button</button>
+                <button class="btn-primary">primary</button>
+            </div>
+        </section>
+        </div>
+    </main>
+</Layout>

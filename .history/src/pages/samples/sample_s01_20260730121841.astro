@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import miraipurimg from "../../../public/img/miraipuri.png";
+---
+<style lang="scss">
+
+
+</style>
+
+<Layout>
+    <main .explanation>
+        <h1>未来プリ</h1>
+        <p>平成に流行ったプリクラ手帳をデジタルに記録しよう</p>
+        <picture>
+            <Image src={miraipurimg} alt="トップイメージ画像" class={"mainImage"}/>
+        </picture>
+    
+    </main>
+
+</Layout>

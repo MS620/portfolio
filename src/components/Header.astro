@@ -1,0 +1,91 @@
+---
+import {Image}from "astro:assets";
+import logo from "../assets/logo.svg" ;
+const {pathname} =Astro.url;
+
+function isActive(url:string){
+	//return pathname === url ? "active" : "";
+    //ルートパス（トップページ）かどうかの確認
+	// pathnama ==="/"
+	// url === "/" HOME (/) を押したとき
+	if(url === "/"){
+		return pathname === "/" ? "active" : "";
+	}
+
+    //ルートパス (トップページ)以外の場合は、startsWith を使われている先頭の
+    return pathname.startsWith(url) ? "active" : "";
+}
+console.log(pathname);
+
+
+
+
+---
+
+<style lang="scss">
+header{
+    display: flex;
+    padding: 24px;
+    flex-direction: column;
+    border-bottom: solid 1px #DEDEDE;
+    gap: 16px;
+
+h1{
+    font-size: 2.4rem;
+		width: 140px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		img{
+			width: 100%;
+		}
+}
+nav{
+        ul{
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            li{
+            a{
+                position: relative;
+                text-decoration: none;
+                display: inline-block;
+                &.active{
+                    border-bottom: solid 1px #333;
+                }
+                &::after{
+                    position: absolute;
+                    bottom: -1px;
+                    left: 0;
+                    content: "";
+                    width: 100%;
+                    border-bottom: solid 1px #BBB;
+                    transform: scaleX(0);
+                    transform-origin: left;
+                    transition: transform .3s linear;
+                }
+                &:hover::after {
+                    transform: scaleX(1);
+                }
+            }
+        }
+        }
+    }
+}
+</style>
+
+
+<header>
+    <a href="#">
+		<h1><Image src={logo} alt="ロゴ" /></h1>
+	</a>
+    
+	<nav>
+		<ul>
+			<li><a href="/" class={isActive("/")}="/">HOME</a></li>
+			<li><a href="/welcome/" class={isActive("/welcome/")}>WELCOME</a></li>
+			<li><a href="/about/" class={isActive("/about/")}>ABOUT</a></li>
+            <li><a href="/samples/" class={isActive("/samples/")}>SAMPLES</a></li>
+		</ul>
+	</nav>
+</header>

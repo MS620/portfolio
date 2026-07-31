@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import owlimg from "../../../public/img/Owl.png";
+
+
+---
+<style lang="scss">
+    .mainImage{
+        width: 50%;
+        height: 50%;
+    }
+
+
+</style>
+
+<Layout>
+    <main .explanation>
+        <h1>Owl</h1>
+        <p>自分でコーヒーを一から作るカフェサイト</p>
+        <picture>
+            <Image src={owlimg} alt="トップイメージ画像" class={"mainImage"}/>
+        </picture>
+        <picture>
+        
+        </picture>
+    </main>
+
+</Layout>

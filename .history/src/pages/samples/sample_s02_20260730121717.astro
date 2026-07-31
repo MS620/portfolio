@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import tokuhukuimg from "../../../public/img/tokuhuku.png";
+---
+
+
+<Layout pageTitle="Sample_a01 - データの受け渡し">
+    
+    <main .explanation>
+        <h1>とくふく</h1>
+        <p>徳を貯める記録アプリ。キャラクターも一緒に育てて徳を貯めよう</p>
+        
+        <picture>
+            <Image src={tokuhukuimg} alt="トップイメージ画像" class={"mainImage"}/>
+        </picture>
+        <p>リンク</p>
+        
+
+
+    </main>
+
+</Layout>
+
+<style lang="scss">
+    .mainImage{
+        width: 50%;
+        height: 50%;
+    }
+
+</style>
